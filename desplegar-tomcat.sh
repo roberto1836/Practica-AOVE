@@ -1,22 +1,16 @@
 #!/usr/bin/env bash
-# Script de sincronización / despliegue en Apache Tomcat (Oleum)
+# Compila la Parte 2 con Maven y copia el WAR a Tomcat (Linux y macOS). Tomcat tiene que estar arrancado o arrancarse después.
+#   TOMCAT_HOME=/ruta/a/tomcat ./desplegar-tomcat.sh
 set -e
+cd "$(dirname "$0")"
 
 TOMCAT_DIR="${TOMCAT_HOME:-/home/roberto/dev/tomcat}"
-DESTINO="$TOMCAT_DIR/webapps/oleum"
-
-if [ ! -d "$TOMCAT_DIR" ]; then
-  echo "Error: no se encontró el directorio de Tomcat en $TOMCAT_DIR"
+if [ ! -d "$TOMCAT_DIR/webapps" ]; then
+  echo "Error: no se encontró Tomcat en $TOMCAT_DIR"
   exit 1
 fi
 
-echo "Sincronizando archivos del prototipo con $DESTINO..."
-mkdir -p "$DESTINO"
-if command -v rsync >/dev/null 2>&1; then
-  rsync -a --delete proyecto/ "$DESTINO/"
-else
-  cp -r proyecto/* "$DESTINO/"
-fi
+mvn -f proyecto/pom.xml clean package
+cp proyecto/target/oleum.war "$TOMCAT_DIR/webapps/oleum.war"
 
-echo "Despliegue actualizado correctamente en Tomcat."
-echo "Accede en: http://localhost:8080/oleum/index.html"
+echo "Desplegado. En unos segundos: http://localhost:8080/oleum/"

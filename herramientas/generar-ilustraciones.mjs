@@ -1,14 +1,14 @@
-// Genera una ilustración SVG propia por producto a partir de proyecto/assets/js/datos/productos.js,
+// Genera una ilustración SVG propia por producto a partir de proyecto/src/main/webapp/assets/js/datos/productos.js,
 // y la imagen de reserva producto-sin-imagen.svg. Es una herramienta de desarrollo (no se despliega):
 // si cambian los datos, se vuelve a ejecutar. Uso, desde la raíz: node herramientas/generar-ilustraciones.mjs
 
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { productos } from '../proyecto/assets/js/datos/productos.js';
+import { productos } from '../proyecto/src/main/webapp/assets/js/datos/productos.js';
 
-// Las rutas de `imagen` son relativas a proyecto/, igual que las usan las páginas.
-const CARPETA_PROYECTO = fileURLToPath(new URL('../proyecto/', import.meta.url));
+// Las rutas de `imagen` son relativas a proyecto/src/main/webapp/, igual que las usan las páginas.
+const CARPETA_PROYECTO = fileURLToPath(new URL('../proyecto/src/main/webapp/', import.meta.url));
 const RUTA_SIN_IMAGEN = 'assets/img/producto-sin-imagen.svg';
 
 // --- Lienzo ---

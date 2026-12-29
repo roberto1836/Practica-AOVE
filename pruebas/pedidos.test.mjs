@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import {
   obtenerPedidosCliente, obtenerPedidoPorId, crearPedido,
   _resetearPedidosParaPruebas, ESTADOS_PEDIDO
-} from '../proyecto/assets/js/datos/pedidos.js';
-import { productos } from '../proyecto/assets/js/datos/productos.js';
+} from '../proyecto/src/main/webapp/assets/js/datos/pedidos.js';
+import { productos } from '../proyecto/src/main/webapp/assets/js/datos/productos.js';
 
 describe('Modelo de Pedidos (assets/js/datos/pedidos.js)', () => {
   beforeEach(() => {

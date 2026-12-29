@@ -1,10 +1,10 @@
 // Pinta las ilustraciones de todos los productos (también los inactivos) para revisarlas de un vistazo.
 // Herramienta temporal: lee los mismos datos que usará el catálogo, así se ve si alguna ruta falla.
 
-import { productos } from '../proyecto/assets/js/datos/productos.js';
+import { productos } from '../proyecto/src/main/webapp/assets/js/datos/productos.js';
 
-// Las rutas de `imagen` son relativas a proyecto/; esta página está en herramientas/.
-const PREFIJO_PROYECTO = '../proyecto/';
+// Las rutas de `imagen` son relativas a proyecto/src/main/webapp/; esta página está en herramientas/.
+const PREFIJO_PROYECTO = '../proyecto/src/main/webapp/';
 
 function crearFicha(producto) {
   const elemento = document.createElement('li');

@@ -1,0 +1,12 @@
+<%-- Tarjeta de un producto. La incluyen la portada y el catálogo dentro de un c:forEach con var="producto".
+     Es un .jspf porque se copia tal cual en cada página al compilarla y así ve sus variables. --%>
+<li class="rejilla-productos__elemento">
+  <article class="tarjeta-producto" data-disponible="${producto.disponible ? 'si' : 'no'}">
+    <%-- alt vacío: el nombre va justo al lado y repetirlo sería ruido para el lector de pantalla. --%>
+    <img class="tarjeta-producto__imagen" src="${raiz}/<c:out value='${empty producto.imagen ? "assets/img/producto-sin-imagen.svg" : producto.imagen}'/>" alt="" width="400" height="400" loading="lazy">
+    <h3 class="tarjeta-producto__nombre"><a class="tarjeta-producto__enlace" href="${raiz}/productos/${producto.id}"><c:out value="${producto.nombre}"/></a></h3>
+    <p class="tarjeta-producto__detalle"><span class="tarjeta-producto__variedad"><c:out value="${producto.variedad}"/></span> · <span class="tarjeta-producto__formato">${producto.formatoTexto}</span></p>
+    <p class="tarjeta-producto__precio"><fmt:formatNumber value="${producto.precio}" type="currency" currencyCode="EUR"/></p>
+    <p class="tarjeta-producto__disponibilidad">${producto.disponible ? 'Disponible' : 'Agotado'}</p>
+  </article>
+</li>

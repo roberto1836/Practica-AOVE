@@ -1,3 +1,57 @@
+# Oleum · Tienda de Aceite de Oliva Virgen Extra (Parte 2)
+
+Aplicación web Java con arquitectura MVC (Servlets, JSP/JSTL, JDBC y Apache Derby) para la asignatura **Arquitectura y Diseño de Sistemas Web y C/S** (curso 2026/2027).
+
+> **En desarrollo.** Hechos: base de datos, portada, catálogo, ficha de producto y administración de categorías. Faltan carrito, pedidos, inicio de sesión y administración de productos y pedidos. El reparto y los contratos están en [ACUERDOS-PARTE-2.md](ACUERDOS-PARTE-2.md).
+
+## Versiones
+
+| Herramienta | Versión |
+| --- | --- |
+| JDK | 21 o superior (el grupo usa el 23) |
+| Apache Tomcat | 10.1 (probado con 10.1.61) |
+| Apache Derby | 10.17.1.0, embebido: no hay que instalar nada |
+| Maven | 3.9, el que trae NetBeans sirve |
+
+## Compilar y desplegar
+
+- **NetBeans:** Open Project → carpeta `proyecto/` → Run.
+- **Windows:** `powershell -ExecutionPolicy Bypass -File herramientas\desplegar-tomcat.ps1`
+- **A mano:** `mvn -f proyecto/pom.xml clean package` y copiar `proyecto/target/oleum.war` a `webapps/` de Tomcat.
+
+Entrada: `http://localhost:8080/oleum/`
+
+## Base de datos
+
+La aplicación crea la base la primera vez que arranca, en la carpeta `oleum_bd` de Tomcat, con `database/schema.sql` y `database/data.sql`. Para volver a los datos iniciales, parar Tomcat y borrar esa carpeta.
+
+## Pruebas
+
+- Servidor: `mvn -f proyecto/pom.xml test`
+- JavaScript: `node --test`, desde la raíz
+- Matriz de casos de la Parte A, con Tomcat en marcha y la base recién creada: `node pruebas/matriz-parte-a.mjs`
+
+### Entrar sin contraseña mientras se desarrolla
+
+El inicio de sesión todavía no existe. Hasta entonces, `herramientas/entrar-como.jsp` abre una sesión de prueba. Se copia a mano en `webapps/oleum/` después de desplegar (en Windows lo hace `desplegar-tomcat.ps1 -Desarrollo`) y se abre `http://localhost:8080/oleum/entrar-como.jsp?rol=admin` o `?rol=cliente`. **Hay que borrarla antes de entregar.**
+
+## Memoria
+
+Lo de la Parte 2 está en `memoria/parte-2/`: secciones de la Parte A, diagrama entidad-relación y matriz de pruebas.
+
+## Credenciales de prueba
+
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| Cliente | `elena@oleum.es` | `Cliente123!` |
+| Cliente | `javier@oleum.es` | `Cliente123!` |
+| Administrador | `admin@oleum.es` | `Admin123!` |
+| Cliente dado de baja | `inactivo@oleum.es` | `Cliente123!` (no puede entrar) |
+
+---
+
+Lo que sigue es el README que se entregó con la Parte 1.
+
 # Oleum · Tienda de Aceite de Oliva Virgen Extra (Parte 1)
 
 Prototipo navegable Front-End desarrollado para la asignatura **Arquitectura y Diseño de Sistemas Web y C/S** (Curso 2026/2027).

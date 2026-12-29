@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import {
   anadir, actualizarCantidad, eliminar, vaciar, contarUnidades,
   calcularTotales, obtenerLineas, _resetearParaPruebas, UMBRAL_ENVIO_GRATIS, COSTE_ENVIO_ESTANDAR
-} from '../proyecto/assets/js/carrito.js';
-import { productos } from '../proyecto/assets/js/datos/productos.js';
+} from '../proyecto/src/main/webapp/assets/js/carrito.js';
+import { productos } from '../proyecto/src/main/webapp/assets/js/datos/productos.js';
 
 describe('Módulo de Carrito (assets/js/carrito.js)', () => {
   beforeEach(() => {

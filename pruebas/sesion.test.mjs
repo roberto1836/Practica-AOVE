@@ -35,18 +35,18 @@ const {
   obtenerRutaVolverSegura,
   verificarAcceso,
   obtenerTodosLosUsuarios
-} = await import('../proyecto/assets/js/sesion.js');
+} = await import('../proyecto/src/main/webapp/assets/js/sesion.js');
 
 const {
   obtenerTodosLosPedidos,
   actualizarEstadoPedido,
   ESTADOS_PEDIDO
-} = await import('../proyecto/assets/js/datos/pedidos.js');
+} = await import('../proyecto/src/main/webapp/assets/js/datos/pedidos.js');
 
 const {
   productos,
   obtenerTodosLosProductos
-} = await import('../proyecto/assets/js/datos/productos.js');
+} = await import('../proyecto/src/main/webapp/assets/js/datos/productos.js');
 
 test('Autenticación · Inicio de sesión de cliente válido (HU-C02, CP-C02)', () => {
   sessionStorage.clear();

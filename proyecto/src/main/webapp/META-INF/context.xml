@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- path lo usa NetBeans al desplegar; Tomcat por su cuenta toma el nombre del WAR (oleum.war → /oleum). -->
+<Context path="/oleum">
+  <!-- SameSite=Lax: otra web no puede enviar formularios a Oleum con la sesión del usuario (CSRF). -->
+  <CookieProcessor sameSiteCookies="lax"/>
+</Context>

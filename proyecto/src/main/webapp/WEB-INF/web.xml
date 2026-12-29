@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Configuración general de la aplicación. Las rutas no están aquí: cada servlet lleva la suya en @WebServlet. -->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+  <display-name>Oleum</display-name>
+
+  <!-- Sin esto, las tildes de los formularios POST llegarían mal. -->
+  <request-character-encoding>UTF-8</request-character-encoding>
+  <response-character-encoding>UTF-8</response-character-encoding>
+
+  <session-config>
+    <session-timeout>30</session-timeout>
+    <cookie-config>
+      <!-- JavaScript no puede leer la cookie de sesión: un XSS no podría robarla. -->
+      <http-only>true</http-only>
+    </cookie-config>
+    <!-- El identificador de sesión viaja solo en la cookie, nunca en la URL. -->
+    <tracking-mode>COOKIE</tracking-mode>
+  </session-config>
+
+  <!-- El usuario ve una página de error propia, nunca la traza de Java (apartado 7). -->
+  <error-page>
+    <error-code>403</error-code>
+    <location>/WEB-INF/views/error/403.jsp</location>
+  </error-page>
+  <error-page>
+    <error-code>404</error-code>
+    <location>/WEB-INF/views/error/404.jsp</location>
+  </error-page>
+  <error-page>
+    <error-code>500</error-code>
+    <location>/WEB-INF/views/error/500.jsp</location>
+  </error-page>
+
+  <jsp-config>
+    <jsp-property-group>
+      <url-pattern>*.jsp</url-pattern>
+      <url-pattern>*.jspf</url-pattern>
+      <page-encoding>UTF-8</page-encoding>
+      <!-- Prohíbe el código Java dentro de las JSP: si alguien escribe un scriptlet, la página no compila (6.3). -->
+      <scripting-invalid>true</scripting-invalid>
+      <trim-directive-whitespaces>true</trim-directive-whitespaces>
+    </jsp-property-group>
+  </jsp-config>
+</web-app>
